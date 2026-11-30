@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E3F5FE">
+<meta name="robots" content="noindex, nofollow">
+<title>하루 비서실 · 오피스 &amp; 진행 현황판</title>
+<meta name="description" content="하루가 매일 정리해 두는 작은 사무실. 이직 준비, 청약, 블로그, 당근, 자동 루틴을 한눈에.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23E3F5FE'/%3E%3Crect x='34' y='18' width='32' height='10' rx='5' fill='%234FBEEF'/%3E%3Ccircle cx='50' cy='62' r='26' fill='%237DD3FC'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --sky-50:#F4FBFF; --sky-100:#E3F5FE; --sky-200:#C8EBFD; --sky-300:#A5DDFB;
+    --sky-400:#7DD3FC; --sky-500:#4FBEEF; --sky-700:#1F5C80;
+    --butter-100:#FFF8DE; --butter-200:#FFEDB6; --butter-300:#FFDD7A; --butter-500:#F2B730;
+    --cream:#FFFCF6; --paper:#FFFFFF;
+    --ink:#152E3C; --ink-2:#42606F; --ink-3:#7B93A0;
+    --mint:#D8F5E8; --mint-ink:#1D6B52;
+    --lilac:#EAE4FF; --lilac-ink:#4C3F86;
+    --peach:#FFE6D5; --peach-ink:#8A4A22;
+    --rose:#FFE1E1; --rose-ink:#9A3535;
+    --line:rgba(21,46,60,.09);
+    --shadow:0 18px 40px -24px rgba(21,46,60,.45);
+    --shadow-sm:0 10px 24px -18px rgba(21,46,60,.5);
+    --r-lg:26px; --r-md:18px; --r-sm:12px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    font-size:16px; line-height:1.65; letter-spacing:-.01em;
+    background:
+      radial-gradient(720px 520px at 12% -6%, #DFF4FF 0%, rgba(223,244,255,0) 62%),
+      radial-gradient(680px 480px at 96% 4%, #FFF4D4 0%, rgba(255,244,212,0) 60%),
+      radial-gradient(600px 520px at 50% 108%, #EAF7FF 0%, rgba(234,247,255,0) 65%),
+      linear-gradient(180deg,#FBFDFF 0%, #FFFCF6 46%, #FFFDF9 100%);
+    background-attachment:fixed;
+    padding-bottom:56px;
+  }
+  h1,h2,h3,h4{margin:0; line-height:1.28; letter-spacing:-.03em; font-weight:800}
+  p{margin:0}
+  a{color:var(--sky-700); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .shell{width:100%; max-width:1080px; margin:0 auto; padding:0 18px}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky; top:0; z-index:60;
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    background:rgba(255,253,247,.78);
+    border-bottom:1px solid rgba(21,46,60,.06);
+  }
+  .nav__in{
+    display:flex; align-items:center; gap:12px;
+    max-width:1080px; margin:0 auto; padding:10px 18px;
+  }
+  .brand{display:flex; align-items:center; gap:9px; font-weight:800; letter-spacing:-.04em; white-space:nowrap; color:var(--ink)}
+  .brand__mark{width:26px; height:26px; flex:0 0 26px; display:block}
+  .brand span{font-size:15px}
+  .nav__chips{
+    display:flex; gap:6px; overflow-x:auto; padding:2px 0;
+    scrollbar-width:none; -ms-overflow-style:none; margin-left:auto;
+  }
+  .nav__chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto; font-size:13px; font-weight:700; letter-spacing:-.02em;
+    padding:7px 12px; border-radius:999px; color:var(--ink-2);
+    background:rgba(255,255,255,.7); border:1px solid rgba(21,46,60,.07);
+    transition:background .2s,color .2s,transform .2s; white-space:nowrap;
+    text-decoration:none;
+  }
+  .chip:hover{text-decoration:none; background:#fff; transform:translateY(-1px)}
+  .chip.is-active{background:var(--sky-400); color:#08374D; border-color:transparent}
+
+  /* ---------- hero ---------- */
+  .hero{padding:34px 0 10px}
+  .hero__grid{display:grid; gap:26px; align-items:start}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--sky-700); background:var(--sky-100);
+    border:1px solid rgba(79,190,239,.28);
+    padding:6px 12px; border-radius:999px;
+  }
+  .eyebrow i{width:6px; height:6px; border-radius:50%; background:var(--sky-500); display:block; box-shadow:0 0 0 3px rgba(79,190,239,.18)}
+  h1.hero__title{
+    font-size:clamp(34px,9.4vw,54px); margin:16px 0 0; letter-spacing:-.055em;
+  }
+  h1.hero__title em{
+    font-style:normal; position:relative; display:inline-block;
+  }
+  h1.hero__title em::after{
+    content:""; position:absolute; left:2%; right:2%; bottom:4px; height:12px;
+    background:linear-gradient(90deg,rgba(255,221,122,.85),rgba(255,237,182,.9));
+    border-radius:8px; z-index:-1;
+  }
+  .hero__lead{margin:16px 0 0; color:var(--ink-2); font-size:15.5px; max-width:46ch}
+  .stats{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px}
+  .stat{
+    display:flex; align-items:baseline; gap:6px;
+    background:rgba(255,255,255,.8); border:1px solid var(--line);
+    padding:9px 14px; border-radius:14px; box-shadow:var(--shadow-sm);
+  }
+  .stat b{font-size:18px; letter-spacing:-.04em}
+  .stat span{font-size:12px; color:var(--ink-3); font-weight:700}
+  .stat--done b{color:#2E8F6B}
+  .stat--now b{color:#C9772A}
+  .stat--auto b{color:var(--sky-700)}
+
+  /* ---------- office ---------- */
+  .office-wrap{
+    position:relative; width:100%; max-width:440px; margin:0 auto;
+    filter:drop-shadow(0 26px 34px rgba(21,46,60,.10));
+  }
+  .office{display:block; width:100%; height:auto; overflow:visible}
+  .zone{cursor:pointer; outline:none}
+  .zone .rug{transition:transform .28s cubic-bezier(.2,.8,.3,1); transform-box:fill-box; transform-origin:center}
+  .zone:hover .rug,.zone:focus-visible .rug{transform:translateY(-6px)}
+  .zone:focus-visible .rug{stroke:var(--sky-500); stroke-width:2.5}
+  .zone:active .rug{transform:translateY(-2px) scale(.985)}
+  .zone__label{font-weight:800; letter-spacing:-.04em; pointer-events:none}
+  .twinkle{animation:twinkle 3.4s ease-in-out infinite; transform-box:fill-box; transform-origin:center}
+  .twinkle:nth-of-type(2){animation-delay:.9s}
+  .twinkle:nth-of-type(3){animation-delay:1.8s}
+  @keyframes twinkle{0%,100%{opacity:.25; transform:scale(.8)}50%{opacity:1; transform:scale(1.1)}}
+  .haru-bob{animation:bob 3.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center bottom}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .blink{animation:blink 5.2s infinite; transform-box:fill-box; transform-origin:center}
+  @keyframes blink{0%,94%,100%{transform:scaleY(1)}96%,98%{transform:scaleY(.1)}}
+  .steam{animation:steam 3.2s ease-in-out infinite; transform-box:fill-box; transform-origin:bottom}
+  @keyframes steam{0%{opacity:0; transform:translateY(2px) scaleY(.9)}40%{opacity:.7}100%{opacity:0; transform:translateY(-9px) scaleY(1.15)}}
+
+  .haru-say{
+    display:flex; align-items:center; gap:10px; margin:14px auto 0; max-width:440px;
+    background:rgba(255,255,255,.86); border:1px solid var(--line);
+    border-radius:16px; padding:11px 14px; box-shadow:var(--shadow-sm);
+    font-size:13.5px; color:var(--ink-2);
+  }
+  .haru-say b{color:var(--ink); font-weight:800}
+  .haru-say__face{flex:0 0 30px; width:30px; height:30px}
+  .legend{
+    display:flex; gap:6px; flex-wrap:wrap; justify-content:center;
+    margin:12px auto 0; max-width:460px;
+  }
+  .legend .chip{font-size:12px; padding:6px 11px}
+
+  /* ---------- sections ---------- */
+  main{padding-top:26px}
+  section{scroll-margin-top:74px; padding:26px 0 4px}
+  .sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom:16px}
+  .sec-head h2{font-size:clamp(20px,5.4vw,26px); display:flex; align-items:center; gap:9px}
+  .sec-head h2 .ico{font-size:1.05em}
+  .kicker{
+    display:block; font-size:11px; font-weight:800; letter-spacing:.16em;
+    color:var(--ink-3); text-transform:uppercase; margin-bottom:5px;
+  }
+  .sec-head .note{font-size:12.5px; color:var(--ink-3); font-weight:600; white-space:nowrap}
+
+  .card{
+    background:rgba(255,255,255,.82); border:1px solid rgba(255,255,255,.9);
+    box-shadow:var(--shadow); border-radius:var(--r-lg);
+  }
+  .panel{padding:20px}
+  .flash{animation:flash 1.9s ease-out}
+  @keyframes flash{
+    0%{box-shadow:0 0 0 0 rgba(79,190,239,.55), var(--shadow)}
+    35%{box-shadow:0 0 0 6px rgba(79,190,239,.28), var(--shadow)}
+    100%{box-shadow:0 0 0 0 rgba(79,190,239,0), var(--shadow)}
+  }
+
+  /* status board */
+  .board{display:grid; gap:16px}
+  .col{padding:18px 18px 8px; border-radius:var(--r-lg)}
+  .col--done{background:linear-gradient(180deg,#F1FBF5,#FBFEFC); border:1px solid rgba(46,143,107,.16)}
+  .col--now{background:linear-gradient(180deg,#FFF8E8,#FFFDF7); border:1px solid rgba(242,183,48,.28)}
+  .col__head{display:flex; align-items:center; gap:8px; margin-bottom:12px}
+  .col__head h3{font-size:15px; letter-spacing:-.03em}
+  .col__head .count{
+    margin-left:auto; font-size:11.5px; font-weight:800; color:var(--ink-3);
+    background:#fff; border:1px solid var(--line); padding:2px 9px; border-radius:999px;
+  }
+  ul.tasks{list-style:none; margin:0; padding:0}
+  ul.tasks li{
+    display:flex; gap:10px; padding:11px 0; border-top:1px dashed rgba(21,46,60,.09);
+    align-items:flex-start; font-size:14.5px; line-height:1.55;
+  }
+  ul.tasks li:first-child{border-top:none; padding-top:2px}
+  .tick{flex:0 0 18px; width:18px; height:18px; margin-top:3px; border-radius:50%;
+    background:#2E8F6B; position:relative; box-shadow:0 3px 8px -4px rgba(46,143,107,.9)}
+  .tick::after{content:""; position:absolute; left:6px; top:4.5px; width:5px; height:8px;
+    border:solid #fff; border-width:0 2px 2px 0; transform:rotate(43deg)}
+  .dot{flex:0 0 18px; width:18px; height:18px; margin-top:3px; border-radius:50%;
+    background:#fff; border:2px solid var(--butter-500); box-shadow:0 3px 8px -5px rgba(242,183,48,.9)}
+  .t{flex:1 1 auto; min-width:0}
+  .t b{font-weight:800; letter-spacing:-.025em}
+  .t .sub{display:block; font-size:12.5px; color:var(--ink-3); margin-top:3px; font-weight:600}
+  .pill{
+    flex:0 0 auto; align-self:flex-start; font-size:11px; font-weight:800; letter-spacing:-.01em;
+    padding:3px 9px; border-radius:999px; margin-top:2px; white-space:nowrap;
+  }
+  .pill--hot{background:var(--rose); color:var(--rose-ink)}
+  .pill--soon{background:var(--butter-200); color:#7A5410}
+  .pill--wait{background:var(--sky-100); color:var(--sky-700)}
+  .pill--done{background:#DFF4E9; color:#2E7D5F}
+
+  .newstrip{
+    margin-top:16px; display:flex; gap:12px; align-items:flex-start;
+    padding:14px 16px; border-radius:var(--r-md);
+    background:linear-gradient(115deg,#EFFAFF,#FFF9E6);
+    border:1px dashed rgba(79,190,239,.45);
+  }
+  .newstrip .badge{
+    flex:0 0 auto; font-size:11px; font-weight:800; color:var(--sky-700);
+    background:#fff; border:1px solid rgba(79,190,239,.4); border-radius:8px; padding:3px 8px; margin-top:2px;
+  }
+  .newstrip p{font-size:13.5px; color:var(--ink-2)}
+  .newstrip b{color:var(--ink)}
+
+  /* career */
+  .jobs{display:grid; gap:12px}
+  .job{
+    padding:16px 16px 14px; border-radius:var(--r-md); background:#fff;
+    border:1px solid var(--line); box-shadow:var(--shadow-sm);
+    display:flex; flex-direction:column; gap:6px;
+    transition:transform .22s ease, box-shadow .22s ease;
+  }
+  .job:hover{transform:translateY(-3px); box-shadow:0 20px 32px -26px rgba(21,46,60,.7)}
+  .job__top{display:flex; align-items:center; gap:8px}
+  .job__ico{
+    flex:0 0 30px; width:30px; height:30px; border-radius:10px; display:grid; place-items:center;
+    font-size:15px; background:var(--lilac);
+  }
+  .job h3{font-size:15.5px; letter-spacing:-.03em}
+  .job h3 small{display:block; font-size:11px; font-weight:700; color:var(--ink-3); letter-spacing:0}
+  .job p{font-size:13px; color:var(--ink-2); line-height:1.6}
+  .job .need{
+    margin-top:auto; font-size:12px; font-weight:700; color:var(--lilac-ink);
+    background:#F6F3FF; border-radius:9px; padding:6px 9px;
+  }
+
+  .urgent{margin-toP:0}
+  .row{
+    display:flex; align-items:center; gap:12px; padding:14px 16px;
+    border-radius:var(--r-md); background:#fff; border:1px solid var(--line);
+    box-shadow:var(--shadow-sm); margin-top:10px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .row:hover{transform:translateY(-2px); box-shadow:0 18px 30px -24px rgba(21,46,60,.7); text-decoration:none}
+  .row__body{flex:1 1 auto; min-width:0}
+  .row__body b{display:block; font-size:14.5px; font-weight:800; letter-spacing:-.03em; color:var(--ink)}
+  .row__body span{display:block; font-size:12.5px; color:var(--ink-3); font-weight:600; margin-top:2px}
+  .dday{
+    flex:0 0 auto; font-weight:800; font-size:13px; letter-spacing:-.02em;
+    padding:8px 11px; border-radius:12px; text-align:center; min-width:52px;
+  }
+  .dday small{display:block; font-size:9.5px; font-weight:800; letter-spacing:.04em; opacity:.75}
+  .dday--3{background:var(--rose); color:var(--rose-ink)}
+  .dday--7{background:var(--butter-200); color:#7A5410}
+
+  .links{display:flex; flex-wrap:wrap; gap:9px; margin-top:14px}
+  .linkbtn{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:13.5px; font-weight:800; letter-spacing:-.02em;
+    padding:11px 16px; border-radius:14px; border:1px solid transparent;
+    background:var(--ink); color:#fff; box-shadow:var(--shadow-sm);
+    transition:transform .2s ease, filter .2s ease;
+  }
+  .linkbtn:hover{text-decoration:none; transform:translateY(-2px); filter:brightness(1.08)}
+  .linkbtn--ghost{background:#fff; color:var(--ink); border-color:var(--line)}
+  .linkbtn--sky{background:var(--sky-500); color:#032D40}
+
+  /* studio + life */
+  .grid-3{display:grid; gap:14px}
+  .chan{
+    border-radius:var(--r-lg); overflow:hidden; background:#fff;
+    border:1px solid var(--line); box-shadow:var(--shadow);
+    display:flex; flex-direction:column;
+  }
+  .chan__top{padding:15px 16px; display:flex; align-items:center; gap:10px}
+  .chan--travel .chan__top{background:linear-gradient(120deg,#DCF3FF,#EFF9FF)}
+  .chan--info .chan__top{background:linear-gradient(120deg,#FFF2D2,#FFF9E8)}
+  .chan--insta .chan__top{background:linear-gradient(120deg,#FFE9C9,#FFF4DE)}
+  .chan__top .emo{font-size:22px}
+  .chan__top h3{font-size:15px}
+  .chan__top h3 small{display:block; font-size:11.5px; font-weight:700; color:var(--ink-3)}
+  .chan__body{padding:14px 16px 16px; display:flex; flex-direction:column; gap:9px; flex:1}
+  .kv{display:flex; gap:8px; font-size:13px; line-height:1.55}
+  .kv dt{flex:0 0 46px; font-weight:800; color:var(--ink-3); font-size:11.5px; letter-spacing:.02em; padding-top:2px}
+  .kv dd{margin:0; flex:1 1 auto; color:var(--ink-2)}
+  .kv dd b{color:var(--ink); font-weight:800}
+
+  .tiles{display:grid; gap:12px}
+  .tile{
+    padding:15px 16px; border-radius:var(--r-md); background:#fff;
+    border:1px solid var(--line); box-shadow:var(--shadow-sm);
+    display:flex; gap:12px; align-items:flex-start;
+  }
+  .tile__ico{flex:0 0 34px; width:34px; height:34px; border-radius:11px; display:grid; place-items:center; font-size:16px}
+  .tile h3{font-size:14.5px; letter-spacing:-.03em}
+  .tile p{font-size:12.5px; color:var(--ink-3); font-weight:600; margin-top:3px; line-height:1.55}
+  .tile--a .tile__ico{background:var(--peach)}
+  .tile--b .tile__ico{background:var(--mint)}
+  .tile--c .tile__ico{background:var(--sky-100)}
+  .tile--d .tile__ico{background:var(--butter-200)}
+
+  /* routine */
+  .timeline{position:relative; padding-left:6px}
+  .rt{
+    position:relative; display:flex; gap:14px; padding:14px 16px; border-radius:var(--r-md);
+    background:#fff; border:1px solid var(--line); box-shadow:var(--shadow-sm); margin-bottom:10px;
+  }
+  .rt__time{
+    flex:0 0 62px; font-variant-numeric:tabular-nums; font-weight:800; font-size:15px;
+    letter-spacing:-.03em; color:var(--sky-700);
+  }
+  .rt__time small{display:block; font-size:10.5px; color:var(--ink-3); font-weight:800; letter-spacing:.02em}
+  .rt__body{flex:1 1 auto; min-width:0}
+  .rt__body b{font-size:14px; letter-spacing:-.03em}
+  .rt__body span{display:block; font-size:12.5px; color:var(--ink-3); font-weight:600; margin-top:3px}
+  .live{
+    flex:0 0 auto; display:inline-flex; align-items:center; gap:5px;
+    font-size:10.5px; font-weight:800; color:#2E7D5F; background:#E8F8F0;
+    padding:4px 9px; border-radius:999px; height:fit-content; margin-top:2px;
+  }
+  .live i{width:5px; height:5px; border-radius:50%; background:#37A87B; display:block; animation:livePulse 1.8s infinite}
+  @keyframes livePulse{0%,100%{opacity:1; transform:scale(1)}50%{opacity:.35; transform:scale(.8)}}
+
+  /* footer */
+  footer{margin-top:36px; padding:22px 0 34px; border-top:1px solid rgba(21,46,60,.08)}
+  .foot{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; justify-content:space-between}
+  .foot p{font-size:12px; color:var(--ink-3); font-weight:600}
+  .foot .sig{display:flex; align-items:center; gap:8px; font-weight:800; color:var(--ink-2); font-size:13px; letter-spacing:-.02em}
+  .foot .sig svg{width:22px; height:22px}
+
+  .reveal{opacity:0; transform:translateY(16px)}
+  .reveal.in{opacity:1; transform:none; transition:opacity .65s ease, transform .65s cubic-bezier(.2,.8,.3,1)}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1; transform:none}
+    .haru-bob,.blink,.twinkle,.steam,.live i{animation:none}
+    .zone .rug{transition:none}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (min-width:640px){
+    .shell{padding:0 26px}
+    .nav__in{padding:11px 26px}
+    .panel{padding:24px}
+    .board{grid-template-columns:1fr 1fr}
+    .jobs{grid-template-columns:1fr 1fr}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .tiles{grid-template-columns:1fr 1fr}
+  }
+  @media (min-width:900px){
+    .hero{padding:52px 0 6px}
+    .hero__grid{grid-template-columns:1.05fr .95fr; gap:40px; align-items:center}
+    .office-wrap{max-width:460px}
+    .haru-say{max-width:460px}
+    .legend{max-width:460px}
+    section{padding:34px 0 6px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__in">
+    <div class="brand">
+      <svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true">
+        <rect x="30" y="12" width="40" height="12" rx="6" fill="#4FBEEF"/>
+        <circle cx="50" cy="62" r="30" fill="#7DD3FC"/>
+        <circle cx="40" cy="58" r="3.2" fill="#152E3C"/>
+        <circle cx="60" cy="58" r="3.2" fill="#152E3C"/>
+        <path d="M43 68q7 7 14 0" stroke="#152E3C" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span>하루 비서실</span>
+    </div>
+    <div class="nav__chips">
+      <a class="chip" href="#today">현황판</a>
+      <a class="chip" href="#career">이직</a>
+      <a class="chip" href="#studio">블로그</a>
+      <a class="chip" href="#life">생활</a>
+      <a class="chip" href="#routine">루틴</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="shell hero__grid">
+
+    <div class="hero__copy">
+      <span class="eyebrow"><i></i>HARU OFFICE · 2026.11.30 월 기준</span>
+      <h1 class="hero__title">하루 <em>비서실</em></h1>
+      <p class="hero__lead">
+        사장님 하루를 대신 챙기는 작은 사무실이에요.
+        이직 준비부터 청약·청년주택, 블로그, 당근, 자동 루틴까지 —
+        제가 여기서 매일 정리해 두고 필요한 것만 골라 알려드릴게요.
+      </p>
+      <div class="stats">
+        <div class="stat stat--now"><b>5</b><span>지금 챙길 일</span></div>
+        <div class="stat stat--done"><b>4</b><span>최근 완료</span></div>
+        <div class="stat stat--auto"><b>3</b><span>자동 루틴</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="office-wrap">
+        <svg class="office" viewBox="0 0 440 560" role="img" aria-label="하루가 일하는 미니 오피스. 다섯 개의 존을 누르면 아래 현황으로 이동합니다.">
+          <defs>
+            <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#FFF9EE"/>
+            </linearGradient>
+            <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FDF2E2"/><stop offset="1" stop-color="#F8E5CD"/>
+            </linearGradient>
+            <linearGradient id="haruG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#A9DEFB"/><stop offset="1" stop-color="#5AC1EF"/>
+            </linearGradient>
+            <linearGradient id="winG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#E4F6FF"/><stop offset="1" stop-color="#BCE8FF"/>
+            </linearGradient>
+            <linearGradient id="deskG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#F7E7CE"/><stop offset="1" stop-color="#EBD3B0"/>
+            </linearGradient>
+            <pattern id="tiles" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M40 0H0V40" fill="none" stroke="#7DD3FC" stroke-opacity=".18" stroke-width="1"/>
+            </pattern>
+            <filter id="soft" x="-40%" y="-40%" width="180%" height="200%">
+              <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#152E3C" flood-opacity=".13"/>
+            </filter>
+            <filter id="soft2" x="-40%" y="-40%" width="180%" height="200%">
+              <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#152E3C" flood-opacity=".12"/>
+            </filter>
+            <clipPath id="roomClip"><rect x="16" y="16" width="408" height="528" rx="28"/></clipPath>
+            <clipPath id="floorClip"><rect x="16" y="130" width="408" height="414"/></clipPath>
+          </defs>
+
+          <!-- room -->
+          <rect x="14" y="14" width="412" height="532" rx="30" fill="url(#floorG)" stroke="#ECDFCC" stroke-width="2"/>
+          <g clip-path="url(#roomClip)">
+            <rect x="0" y="130" width="440" height="440" fill="url(#tiles)"/>
+            <rect x="14" y="14" width="412" height="116" fill="url(#wallG)"/>
+          </g>
+          <rect x="14" y="126" width="412" height="6" fill="#F2DDC2" opacity=".9" rx="3"/>
+
+          <!-- window -->
+          <g filter="url(#soft2)">
+            <rect x="42" y="40" width="108" height="60" rx="10" fill="url(#winG)" stroke="#CDE9F7" stroke-width="2"/>
+          </g>
+          <path d="M96 42v56M44 70h104" stroke="#CDE9F7" stroke-width="2"/>
+          <circle cx="68" cy="58" r="7" fill="#FFE08A"/>
+          <path d="M112 62q7-7 14 0q6-5 12 1H108q1-3 4-1z" fill="#FFFFFF" opacity=".9"/>
+          <rect x="38" y="98" width="116" height="6" rx="3" fill="#F2DDC2"/>
+
+          <!-- framed ㅎ -->
+          <g filter="url(#soft2)">
+            <rect x="180" y="42" width="64" height="54" rx="9" fill="#FFFFFF" stroke="#F0DFC8" stroke-width="2"/>
+          </g>
+          <rect x="200" y="54" width="24" height="6" rx="3" fill="#7DD3FC"/>
+          <circle cx="212" cy="78" r="14" fill="#C8EBFD"/>
+
+          <!-- shelf -->
+          <rect x="276" y="88" width="52" height="4" rx="2" fill="#E8CFAE"/>
+          <rect x="280" y="74" width="8" height="14" rx="2" fill="#FFDD7A"/>
+          <rect x="290" y="70" width="8" height="18" rx="2" fill="#A5DDFB"/>
+          <rect x="300" y="76" width="8" height="12" rx="2" fill="#FFD8C2"/>
+
+          <!-- wall clock = 자동 루틴 존 -->
+          <g class="zone" data-goto="routine" role="button" tabindex="0" aria-label="자동 루틴 존으로 이동">
+            <g class="rug" filter="url(#soft2)">
+              <circle cx="366" cy="70" r="27" fill="#FFFFFF" stroke="#FFD166" stroke-width="4"/>
+            </g>
+            <path d="M366 58v13l9 6" stroke="#152E3C" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="366" cy="70" r="2.6" fill="#152E3C"/>
+            <text class="zone__label" x="366" y="118" text-anchor="middle" font-size="14" fill="#8A6A2A">자동 루틴</text>
+          </g>
+
+          <!-- sparkles -->
+          <g fill="#FFD166">
+            <path class="twinkle" d="M172 168l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+            <path class="twinkle" d="M272 190l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4z"/>
+            <path class="twinkle" d="M258 152l2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2z"/>
+          </g>
+
+          <!-- zone A : 이직 준비 -->
+          <g class="zone" data-goto="career" data-spot=".jobs" role="button" tabindex="0" aria-label="이직 준비 존으로 이동">
+            <g class="rug">
+              <rect x="24" y="176" width="152" height="120" rx="28" fill="#F1ECFF" stroke="#E1D8FF" stroke-width="2"/>
+              <circle cx="100" cy="222" r="27" fill="#FFFFFF" opacity=".95"/>
+              <text x="100" y="232" text-anchor="middle" font-size="27">💼</text>
+              <text class="zone__label" x="100" y="276" text-anchor="middle" font-size="17" fill="#4C3F86">이직 준비</text>
+            </g>
+          </g>
+
+          <!-- zone B : 주거·청약 -->
+          <g class="zone" data-goto="today" data-spot=".col--now" role="button" tabindex="0" aria-label="주거·청약 존으로 이동">
+            <g class="rug">
+              <rect x="264" y="176" width="152" height="120" rx="28" fill="#E5F9EF" stroke="#C9EEDD" stroke-width="2"/>
+              <circle cx="340" cy="222" r="27" fill="#FFFFFF" opacity=".95"/>
+              <text x="340" y="232" text-anchor="middle" font-size="27">🏠</text>
+              <text class="zone__label" x="340" y="276" text-anchor="middle" font-size="17" fill="#1D6B52">주거·청약</text>
+            </g>
+          </g>
+
+          <!-- center rug -->
+          <ellipse cx="220" cy="392" rx="112" ry="60" fill="#FFF4D9" opacity=".65"/>
+
+          <!-- Haru at desk -->
+          <g class="haru-bob">
+            <rect x="196" y="222" width="48" height="12" rx="6" fill="#4FBEEF"/>
+            <circle cx="220" cy="280" r="36" fill="url(#haruG)"/>
+            <circle cx="220" cy="280" r="36" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2"/>
+            <ellipse cx="194" cy="292" rx="7.5" ry="4.5" fill="#FFB3C1" opacity=".85"/>
+            <ellipse cx="246" cy="292" rx="7.5" ry="4.5" fill="#FFB3C1" opacity=".85"/>
+            <g class="blink">
+              <ellipse cx="208" cy="276" rx="3.6" ry="4.6" fill="#152E3C"/>
+              <ellipse cx="232" cy="276" rx="3.6" ry="4.6" fill="#152E3C"/>
+            </g>
+            <path d="M212 290q8 7 16 0" stroke="#152E3C" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+            <circle cx="187" cy="306" r="7.5" fill="url(#haruG)"/>
+            <circle cx="253" cy="306" r="7.5" fill="url(#haruG)"/>
+          </g>
+
+          <!-- desk -->
+          <g filter="url(#soft)">
+            <rect x="152" y="318" width="136" height="50" rx="14" fill="url(#deskG)"/>
+          </g>
+          <rect x="152" y="318" width="136" height="9" rx="4.5" fill="#FBEFD9"/>
+          <!-- papers -->
+          <rect x="164" y="326" width="30" height="7" rx="3" fill="#FFFFFF" stroke="#E9DBC3"/>
+          <rect x="168" y="332" width="30" height="7" rx="3" fill="#FFFFFF" stroke="#E9DBC3"/>
+          <!-- mug -->
+          <rect x="240" y="324" width="19" height="20" rx="6" fill="#FFFFFF" stroke="#E9DBC3" stroke-width="2"/>
+          <path d="M259 329q7 0 7 5t-7 5" stroke="#E9DBC3" stroke-width="2" fill="none"/>
+          <path class="steam" d="M249 318q-3-5 1-9M255 318q-3-5 1-9" stroke="#C8EBFD" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- nameplate -->
+          <rect x="192" y="344" width="56" height="16" rx="8" fill="#FFF6DA" stroke="#FFE08A"/>
+          <text x="220" y="356" text-anchor="middle" font-size="10.5" font-weight="800" fill="#8A6A2A" letter-spacing=".5">HARU</text>
+
+          <!-- zone C : 블로그·SNS -->
+          <g class="zone" data-goto="studio" data-spot=".grid-3" role="button" tabindex="0" aria-label="블로그·SNS 존으로 이동">
+            <g class="rug">
+              <rect x="24" y="392" width="152" height="120" rx="28" fill="#E3F3FF" stroke="#C8E7FB" stroke-width="2"/>
+              <circle cx="100" cy="438" r="27" fill="#FFFFFF" opacity=".95"/>
+              <text x="100" y="448" text-anchor="middle" font-size="27">📝</text>
+              <text class="zone__label" x="100" y="492" text-anchor="middle" font-size="17" fill="#1F5C80">블로그·SNS</text>
+            </g>
+          </g>
+
+          <!-- zone D : 당근·생활 -->
+          <g class="zone" data-goto="life" data-spot=".tiles" role="button" tabindex="0" aria-label="당근·생활 존으로 이동">
+            <g class="rug">
+              <rect x="264" y="392" width="152" height="120" rx="28" fill="#FFEDE0" stroke="#FFDCC4" stroke-width="2"/>
+              <circle cx="340" cy="438" r="27" fill="#FFFFFF" opacity=".95"/>
+              <text x="340" y="448" text-anchor="middle" font-size="27">🥕</text>
+              <text class="zone__label" x="340" y="492" text-anchor="middle" font-size="17" fill="#8A4A22">당근·생활</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="haru-say">
+        <svg class="haru-say__face" viewBox="0 0 100 100" aria-hidden="true">
+          <rect x="30" y="12" width="40" height="12" rx="6" fill="#4FBEEF"/>
+          <circle cx="50" cy="62" r="30" fill="#7DD3FC"/>
+          <circle cx="40" cy="58" r="3.4" fill="#152E3C"/>
+          <circle cx="60" cy="58" r="3.4" fill="#152E3C"/>
+          <path d="M43 68q7 7 14 0" stroke="#152E3C" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <p><b>하루</b> · 센터스퀘어 접수가 이틀 남았어요. 나머지는 제가 계속 보고 있을게요!</p>
+      </div>
+
+      <div class="legend">
+        <a class="chip" href="#career">💼 이직 준비 존</a>
+        <a class="chip" href="#today">🏠 주거·청약 존</a>
+        <a class="chip" href="#studio">📝 블로그·SNS 존</a>
+        <a class="chip" href="#life">🥕 당근·생활 존</a>
+        <a class="chip" href="#routine">⏰ 자동 루틴 존</a>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ===== STATUS BOARD ===== -->
+  <section id="today">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">Status Board</span>
+        <h2><span class="ico">📌</span> 오늘의 요약 &amp; 바로 챙길 일</h2>
+      </div>
+      <span class="note">11/30(월) 22:40 정리</span>
+    </div>
+
+    <div class="board reveal">
+      <div class="col col--done">
+        <div class="col__head">
+          <h3>✅ 최근 완료</h3>
+          <span class="count">4건</span>
+        </div>
+        <ul class="tasks">
+          <li>
+            <span class="tick" aria-hidden="true"></span>
+            <span class="t">
+              <b>신대방삼거리역 골드타워 청약 접수</b>
+              <span class="sub">11/30(월) 23:00 마감 전 접수 완료</span>
+            </span>
+            <span class="pill pill--done">완료</span>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true"></span>
+            <span class="t">
+              <b>동행안심벨 신청 링크 · 블로그 초안</b>
+              <span class="sub">신청 절차 정리 + 포스팅 초안(제목 3안·본문·해시태그)</span>
+            </span>
+            <span class="pill pill--done">완료</span>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true"></span>
+            <span class="t">
+              <b>당근 판매글 3건 초안</b>
+              <span class="sub">부이 Y2K 카메라 · 전자책 · 드라이기</span>
+            </span>
+            <span class="pill pill--done">완료</span>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true"></span>
+            <span class="t">
+              <b>노션 비서실 · 이직 페이지 구축</b>
+              <span class="sub">✨ 하루 비서실 + 💼 이직 준비(탈임상) 페이지</span>
+            </span>
+            <span class="pill pill--done">완료</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col col--now">
+        <div class="col__head">
+          <h3>🔥 지금 챙길 일</h3>
+          <span class="count">5건</span>
+        </div>
+        <ul class="tasks">
+          <li>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="t">
+              <b>서울대벤처타운역 센터스퀘어 청약</b>
+              <span class="sub">12/02(수) 23:00 마감 · 접수 여부 확인</span>
+            </span>
+            <span class="pill pill--hot">D-2</span>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="t">
+              <b>투룸 빌라 전세 보증보험 · 대출 검토</b>
+              <span class="sub">주소·단지명만 주시면 보증보험·한도 바로 확인</span>
+            </span>
+            <span class="pill pill--wait">확인 대기</span>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="t">
+              <b>당근 3건 판매글 완성</b>
+              <span class="sub">부이 카메라 추천가 2만 원 · 전자책·드라이기 모델명 대기</span>
+            </span>
+            <span class="pill pill--wait">입력 대기</span>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="t">
+              <b>동행안심벨 블로그 포스팅 발행</b>
+              <span class="sub">포지로그 / THinK positive 중 한 곳만 골라 주세요</span>
+            </span>
+            <span class="pill pill--wait">선택 대기</span>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="t">
+              <b>KB 예금토큰 출시 알림 이벤트</b>
+              <span class="sub">11/30(월) 오늘 마감</span>
+            </span>
+            <span class="pill pill--hot">오늘</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="newstrip reveal">
+      <span class="badge">NEW</span>
+      <p>
+        <b>SH 청년형 특화형 매입임대 2건</b>이 오늘 새로 올라왔어요 — 금천(1세대, 접수 12/01) · 구로(2세대, 접수 12/07).
+        두 곳 모두 1인 가구 월평균소득 100%(월 457만 6,036원) 이하 조건이라, 대상 여부는 함께 짚어 볼게요.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== CAREER ===== -->
+  <section id="career">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">Career · 탈임상</span>
+        <h2><span class="ico">💼</span> 이직 준비 현황판</h2>
+      </div>
+      <span class="note">관심 직무 4 · 열린 공고 9</span>
+    </div>
+
+    <div class="jobs reveal">
+      <article class="job">
+        <div class="job__top">
+          <span class="job__ico">🧪</span>
+          <h3>CRC <small>임상연구코디네이터</small></h3>
+        </div>
+        <p>병원 임상시험센터에서 시험 진행과 대상자 관리를 맡아요. 신규 인력 수요가 꾸준한 쪽.</p>
+        <p class="need">임상시험 종사자교육 40시간 · 간호사 면허 · 신입 지원 가능 공고 많음</p>
+      </article>
+
+      <article class="job">
+        <div class="job__top">
+          <span class="job__ico">🔍</span>
+          <h3>CRA <small>임상연구모니터링</small></h3>
+        </div>
+        <p>제약사·CRO 대신 병원을 방문해 시험 상태와 문서를 점검해요. 근무 강도는 높지만 처우 상승폭이 커요.</p>
+        <p class="need">모니터요원 교육 20시간+ · "신입" 공고도 CRC 1년↑ 요구 → CRC 먼저가 유리</p>
+      </article>
+
+      <article class="job">
+        <div class="job__top">
+          <span class="job__ico">💊</span>
+          <h3>제약영업 <small>MR</small></h3>
+        </div>
+        <p>병·의원을 돌며 제품을 설명하고 담당 거래처 네트워크를 만들어요. 성과 인센티브 구조.</p>
+        <p class="need">경력무관 공고 있음 · 차량·운전 가능 여부 확인 필요</p>
+      </article>
+
+      <article class="job">
+        <div class="job__top">
+          <span class="job__ico">🩺</span>
+          <h3>보건관리자 <small>사업장 보건</small></h3>
+        </div>
+        <p>건설·유통 사업장에서 근로자 건강관리와 보건교육을 담당해요. 야간·교대가 없는 게 가장 큰 장점.</p>
+        <p class="need">간호사 면허만으로 선임 요건 충족 · 선임 후 직무교육 34시간</p>
+      </article>
+    </div>
+
+    <div class="sec-head reveal" style="margin-top:26px; margin-bottom:2px">
+      <div><h2 style="font-size:15px"><span class="ico">⏳</span> 마감 임박 공고</h2></div>
+      <span class="note">지원 전 원문 재확인</span>
+    </div>
+
+    <div class="reveal">
+      <a class="row" href="https://nurse-link.co.kr/jobs/36160" target="_blank" rel="noopener noreferrer">
+        <span class="dday dday--3"><small>마감</small>12/03</span>
+        <span class="row__body">
+          <b>베스티안서울병원 · CRC</b>
+          <span>서울 성동 · 계약직 1년 · 신입 가능 · 임상시험 종사자교육 이수</span>
+        </span>
+      </a>
+
+      <a class="row" href="https://www.nursevillage.com/job/job-posting/84933" target="_blank" rel="noopener noreferrer">
+        <span class="dday dday--3"><small>마감</small>12/03</span>
+        <span class="row__body">
+          <b>바이오링크 · CRA (의료기기)</b>
+          <span>판교 · 정규직 · 경력무관 · 포트폴리오 필수</span>
+        </span>
+      </a>
+
+      <a class="row" href="https://zighang.com/recruitment/333607e8-6414-4e64-bde7-1e7ebd81345a" target="_blank" rel="noopener noreferrer">
+        <span class="dday dday--7"><small>마감</small>12/06</span>
+        <span class="row__body">
+          <b>킴스제약 · 영업(MR)</b>
+          <span>서울 · 정규직 · 신입/경력 · 23:59까지</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="links reveal">
+      <a class="linkbtn" href="https://app.notion.com/p/4285f63c4584818db43cf3899b000a54" target="_blank" rel="noopener noreferrer">💼 이직 준비 페이지 열기</a>
+      <a class="linkbtn linkbtn--ghost" href="https://app.notion.com/p/4285f63c4584813daf0ccfb549032644" target="_blank" rel="noopener noreferrer">✨ 하루 비서실 열기</a>
+    </div>
+  </section>
+
+  <!-- ===== STUDIO ===== -->
+  <section id="studio">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">Studio</span>
+        <h2><span class="ico">📝</span> 블로그 · 인스타 작업실</h2>
+      </div>
+      <span class="note">채널 3개</span>
+    </div>
+
+    <div class="grid-3 reveal">
+      <article class="chan chan--travel">
+        <div class="chan__top">
+          <span class="emo">✈️</span>
+          <h3>포지로그 <small>여행 · 일상</small></h3>
+        </div>
+        <div class="chan__body">
+          <div class="kv"><dt>상태</dt><dd><b>스킨·이름·소개글 완성</b></dd></div>
+          <div class="kv"><dt>다음</dt><dd>동행안심벨 후기를 여행·일상 톤으로 발행</dd></div>
+        </div>
+      </article>
+
+      <article class="chan chan--info">
+        <div class="chan__top">
+          <span class="emo">💡</span>
+          <h3>THinK positive <small>정보 · 리뷰</small></h3>
+        </div>
+        <div class="chan__body">
+          <div class="kv"><dt>상태</dt><dd><b>글 템플릿 정리 완료</b></dd></div>
+          <div class="kv"><dt>다음</dt><dd>생활 정보·리뷰 글 (동행안심벨 후보)</dd></div>
+        </div>
+      </article>
+
+      <article class="chan chan--insta">
+        <div class="chan__top">
+          <span class="emo">🌻</span>
+          <h3>자기계발 인스타 <small>Butter Yellow 콘셉트</small></h3>
+        </div>
+        <div class="chan__body">
+          <div class="kv"><dt>상태</dt><dd><b>브랜딩 · 카드뉴스 세트 완성</b></dd></div>
+          <div class="kv"><dt>다음</dt><dd>첫 카드뉴스 발행</dd></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== LIFE ===== -->
+  <section id="life">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">Life</span>
+        <h2><span class="ico">🛍️</span> 쇼핑 · 여행 · 혜택</h2>
+      </div>
+      <span class="note">진행 4 · 당근 3</span>
+    </div>
+
+    <div class="tiles reveal">
+      <article class="tile tile--a">
+        <span class="tile__ico">🧥</span>
+        <div>
+          <h3>숏 퍼자켓 추천</h3>
+          <p>10만 원대 4종 정리 완료 · 페미닌·러블리 필터로 다시 추려 드릴 수 있어요</p>
+        </div>
+      </article>
+      <article class="tile tile--b">
+        <span class="tile__ico">🍜</span>
+        <div>
+          <h3>후쿠오카 가족여행</h3>
+          <p>4인 · 운전 없이 다닐 수 있는 일정과 숙소 후보 정리 중</p>
+        </div>
+      </article>
+      <article class="tile tile--c">
+        <span class="tile__ico">⚡</span>
+        <div>
+          <h3>한전 에너지캐시백</h3>
+          <p>신청·절감 이력 관리 중 · 다음 정산 시점에 알려 드릴게요</p>
+        </div>
+      </article>
+      <article class="tile tile--d">
+        <span class="tile__ico">💳</span>
+        <div>
+          <h3>삼성카드 포인트</h3>
+          <p>사용처·현금화 방법 확인 완료 · 남은 포인트 조회 가능</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="newstrip reveal" style="margin-top:14px">
+      <span class="badge">당근</span>
+      <p>
+        <b>부이 Y2K 카메라</b> 추천가 2만 원(시세 1.8~2.5만 원) · <b>전자책</b>·<b>드라이기</b>는 모델명만 주시면 가격까지 채워 완성할게요.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== ROUTINE ===== -->
+  <section id="routine">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">Automation</span>
+        <h2><span class="ico">⏰</span> 하루의 자동 루틴</h2>
+      </div>
+      <span class="note">3개 작동 중</span>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="rt">
+        <div class="rt__time">07:20<small>매일</small></div>
+        <div class="rt__body">
+          <b>아침 브리핑</b>
+          <span>날씨·미세먼지, 새 청년주택 공고, 오늘 마감인 일을 한 번에</span>
+        </div>
+        <span class="live"><i></i>작동 중</span>
+      </div>
+
+      <div class="rt">
+        <div class="rt__time">10:30<small>매일</small></div>
+        <div class="rt__body">
+          <b>청년안심주택 새 공고 알림</b>
+          <span>서울시 · SH · LH 게시판에 새 모집공고가 올라오면 바로</span>
+        </div>
+        <span class="live"><i></i>작동 중</span>
+      </div>
+
+      <div class="rt">
+        <div class="rt__time">17:00<small>매주 화</small></div>
+        <div class="rt__body">
+          <b>쿠팡 체험단 오픈 확인</b>
+          <span>화요일 오픈분 중 신청 가능한 체험단 정리</span>
+        </div>
+        <span class="live"><i></i>작동 중</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <div class="sig">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <rect x="30" y="12" width="40" height="12" rx="6" fill="#4FBEEF"/>
+          <circle cx="50" cy="62" r="30" fill="#7DD3FC"/>
+        </svg>
+        Posieheee · 하루 비서실
+      </div>
+      <p>마지막 정리 2026.11.30 (월) 22:40 KST · 개인 식별 정보 없이 만든 페이지예요</p>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* zone → section */
+  function focusSection(id, spotSelector){
+    var sec = document.getElementById(id);
+    if(!sec) return;
+    sec.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+    var target = spotSelector ? sec.querySelector(spotSelector) : sec;
+    if(target){
+      target.classList.remove('flash');
+      void target.offsetWidth;
+      target.classList.add('flash');
+      window.setTimeout(function(){ target.classList.remove('flash'); }, 1900);
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.zone'), function(z){
+    z.addEventListener('click', function(){
+      focusSection(z.getAttribute('data-goto'), z.getAttribute('data-spot'));
+    });
+    z.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){
+        e.preventDefault();
+        focusSection(z.getAttribute('data-goto'), z.getAttribute('data-spot'));
+      }
+    });
+  });
+
+  /* reveal on scroll */
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduce){
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); ro.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.06});
+    Array.prototype.forEach.call(reveals, function(el){ ro.observe(el); });
+  } else {
+    Array.prototype.forEach.call(reveals, function(el){ el.classList.add('in'); });
+  }
+
+  /* active nav chip */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.nav__chips .chip'));
+  var map = {};
+  chips.forEach(function(c){ map[c.getAttribute('href').slice(1)] = c; });
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+  if('IntersectionObserver' in window){
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          chips.forEach(function(c){ c.classList.remove('is-active'); });
+          var c = map[en.target.id];
+          if(c) c.classList.add('is-active');
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    sections.forEach(function(s){ so.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
