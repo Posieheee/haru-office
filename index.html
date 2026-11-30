@@ -90,7 +90,7 @@
     font-size:clamp(34px,9.4vw,54px); margin:16px 0 0; letter-spacing:-.055em;
   }
   h1.hero__title em{
-    font-style:normal; position:relative; display:inline-block;
+    font-style:normal; position:relative; display:inline-block; isolation:isolate;
   }
   h1.hero__title em::after{
     content:""; position:absolute; left:2%; right:2%; bottom:4px; height:12px;
@@ -471,12 +471,12 @@
 
           <!-- wall clock = 자동 루틴 존 -->
           <g class="zone" data-goto="routine" role="button" tabindex="0" aria-label="자동 루틴 존으로 이동">
-            <g class="rug" filter="url(#soft2)">
-              <circle cx="366" cy="70" r="27" fill="#FFFFFF" stroke="#FFD166" stroke-width="4"/>
+            <g class="rug">
+              <circle cx="366" cy="70" r="27" fill="#FFFFFF" stroke="#FFD166" stroke-width="4" filter="url(#soft2)"/>
+              <path d="M366 58v13l9 6" stroke="#152E3C" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <circle cx="366" cy="70" r="2.6" fill="#152E3C"/>
+              <text class="zone__label" x="366" y="118" text-anchor="middle" font-size="14" fill="#8A6A2A">자동 루틴</text>
             </g>
-            <path d="M366 58v13l9 6" stroke="#152E3C" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <circle cx="366" cy="70" r="2.6" fill="#152E3C"/>
-            <text class="zone__label" x="366" y="118" text-anchor="middle" font-size="14" fill="#8A6A2A">자동 루틴</text>
           </g>
 
           <!-- sparkles -->
@@ -516,10 +516,8 @@
             <circle cx="220" cy="280" r="36" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2"/>
             <ellipse cx="194" cy="292" rx="7.5" ry="4.5" fill="#FFB3C1" opacity=".85"/>
             <ellipse cx="246" cy="292" rx="7.5" ry="4.5" fill="#FFB3C1" opacity=".85"/>
-            <g class="blink">
-              <ellipse cx="208" cy="276" rx="3.6" ry="4.6" fill="#152E3C"/>
-              <ellipse cx="232" cy="276" rx="3.6" ry="4.6" fill="#152E3C"/>
-            </g>
+            <ellipse class="blink" cx="208" cy="276" rx="3.6" ry="4.6" fill="#152E3C"/>
+            <ellipse class="blink" cx="232" cy="276" rx="3.6" ry="4.6" fill="#152E3C"/>
             <path d="M212 290q8 7 16 0" stroke="#152E3C" stroke-width="2.8" fill="none" stroke-linecap="round"/>
             <circle cx="187" cy="306" r="7.5" fill="url(#haruG)"/>
             <circle cx="253" cy="306" r="7.5" fill="url(#haruG)"/>
