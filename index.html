@@ -205,6 +205,7 @@
   .pill--soon{background:var(--butter-200); color:#7A5410}
   .pill--wait{background:var(--sky-100); color:var(--sky-700)}
   .pill--done{background:#DFF4E9; color:#2E7D5F}
+  .pill--out{background:#EEF2F4; color:#5C7381}
 
   .newstrip{
     margin-top:16px; display:flex; gap:12px; align-items:flex-start;
@@ -409,8 +410,8 @@
         제가 여기서 매일 정리해 두고 필요한 것만 골라 알려드릴게요.
       </p>
       <div class="stats">
-        <div class="stat stat--now"><b>3</b><span>지금 챙길 일</span></div>
-        <div class="stat stat--done"><b>6</b><span>최근 완료</span></div>
+        <div class="stat stat--now"><b>2</b><span>지금 챙길 일</span></div>
+        <div class="stat stat--done"><b>7</b><span>최근 완료</span></div>
         <div class="stat stat--auto"><b>3</b><span>자동 루틴</span></div>
       </div>
     </div>
@@ -577,7 +578,7 @@
           <circle cx="60" cy="58" r="3.4" fill="#152E3C"/>
           <path d="M43 68q7 7 14 0" stroke="#152E3C" stroke-width="3" fill="none" stroke-linecap="round"/>
         </svg>
-        <p><b>하루</b> · 노션에 체크해 주신 내용도 아침에 바로 반영했어요! 오늘은 미세먼지가 나쁘니 마스크 꼭 챙기세요 😷</p>
+        <p><b>하루</b> · 투룸 전세는 정리해 두고, 오늘 챙길 일만 다시 골라 뒀어요 😌</p>
       </div>
 
       <div class="legend">
@@ -601,16 +602,24 @@
         <span class="kicker">Status Board</span>
         <h2><span class="ico">📌</span> 오늘의 요약 &amp; 바로 챙길 일</h2>
       </div>
-      <span class="note">12/01(화) 07:30 정리</span>
+      <span class="note">12/01(화) 10:50 정리</span>
     </div>
 
     <div class="board reveal">
       <div class="col col--done">
         <div class="col__head">
           <h3>✅ 최근 완료</h3>
-          <span class="count">6건</span>
+          <span class="count">7건</span>
         </div>
         <ul class="tasks">
+          <li>
+            <span class="tick" aria-hidden="true"></span>
+            <span class="t">
+              <b>투룸 빌라 전세 (2억 4,500만 원)</b>
+              <span class="sub">12/01(화) 미진행 확정 (제외)</span>
+            </span>
+            <span class="pill pill--out">제외</span>
+          </li>
           <li>
             <span class="tick" aria-hidden="true"></span>
             <span class="t">
@@ -665,17 +674,9 @@
       <div class="col col--now">
         <div class="col__head">
           <h3>🔥 지금 챙길 일</h3>
-          <span class="count">3건</span>
+          <span class="count">2건</span>
         </div>
         <ul class="tasks">
-          <li>
-            <span class="dot" aria-hidden="true"></span>
-            <span class="t">
-              <b>투룸 빌라 전세 보증보험 · 대출 검토</b>
-              <span class="sub">노션 체크 확인 · 진행 여부 확인 중 (주소·단지명 받으면 보증보험·한도 확인)</span>
-            </span>
-            <span class="pill pill--wait">확인 중</span>
-          </li>
           <li>
             <span class="dot" aria-hidden="true"></span>
             <span class="t">
@@ -934,7 +935,7 @@
         </svg>
         Posieheee · 하루 비서실
       </div>
-      <p>마지막 정리 2026.12.01 (화) 07:30 KST · 개인 식별 정보 없이 만든 페이지예요</p>
+      <p>마지막 정리 2026.12.01 (화) 10:50 KST · 개인 식별 정보 없이 만든 페이지예요</p>
     </div>
   </footer>
 </main>
