@@ -354,6 +354,31 @@
     .zone .rug{transition:none}
   }
 
+  /* ---------- housing / cert additions ---------- */
+  .t a{color:inherit; text-decoration:underline; text-decoration-color:rgba(79,190,239,.75); text-underline-offset:3px}
+  .t a:hover{text-decoration-color:var(--sky-500)}
+  .row--muted{background:#FAFCFD; box-shadow:none}
+  .row--muted .row__body b{color:var(--ink-2)}
+  .dday--wait{background:var(--sky-100); color:var(--sky-700)}
+  .subhead{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:28px 0 10px}
+  .subhead h3{font-size:15px; display:flex; align-items:center; gap:7px}
+  .subhead .note{font-size:12px; color:var(--ink-3); font-weight:600; white-space:nowrap}
+  .job .need--sky{color:var(--sky-700); background:#EAF7FF}
+  .job .need--rose{color:var(--rose-ink); background:var(--rose)}
+  .job__link{font-size:12.5px; font-weight:800}
+  .source{margin-top:10px; font-size:12px; color:var(--ink-3); font-weight:600}
+  .sched{display:grid; gap:10px}
+  .sch{display:flex; gap:12px; align-items:flex-start; padding:14px 16px; border-radius:var(--r-md); background:#fff; border:1px solid var(--line); box-shadow:var(--shadow-sm)}
+  .sch__date{flex:0 0 62px; text-align:center; background:var(--sky-50); border:1px solid rgba(79,190,239,.25); border-radius:12px; padding:8px 4px}
+  .sch__date b{display:block; font-size:15px; letter-spacing:-.03em; color:var(--sky-700); font-variant-numeric:tabular-nums}
+  .sch__date small{display:block; font-size:10px; font-weight:800; color:var(--ink-3); letter-spacing:.04em}
+  .sch__body{flex:1 1 auto; min-width:0}
+  .sch__body b{font-size:14.5px; letter-spacing:-.03em}
+  .sch__body span{display:block; font-size:12.5px; color:var(--ink-3); font-weight:600; margin-top:3px}
+  .sch__note{margin-top:6px; font-size:12.5px; color:var(--ink-2); line-height:1.55}
+  .sch__note b{color:var(--ink); font-weight:800}
+  .sch .pill{margin-top:1px}
+
   /* ---------- responsive ---------- */
   @media (min-width:640px){
     .shell{padding:0 26px}
@@ -365,6 +390,7 @@
     .tiles{grid-template-columns:1fr 1fr}
   }
   @media (min-width:900px){
+    .sched{grid-template-columns:1fr 1fr}
     .hero{padding:52px 0 6px}
     .hero__grid{grid-template-columns:1.05fr .95fr; gap:40px; align-items:center}
     .office-wrap{max-width:460px}
@@ -390,7 +416,9 @@
     </div>
     <div class="nav__chips">
       <a class="chip" href="#today">현황판</a>
+      <a class="chip" href="#housing">주거</a>
       <a class="chip" href="#career">이직</a>
+      <a class="chip" href="#cert">자격증</a>
       <a class="chip" href="#studio">블로그</a>
       <a class="chip" href="#life">생활</a>
       <a class="chip" href="#routine">루틴</a>
@@ -402,7 +430,7 @@
   <div class="shell hero__grid">
 
     <div class="hero__copy">
-      <span class="eyebrow"><i></i>HARU OFFICE · 2026.12.03 목 17:10 기준</span>
+      <span class="eyebrow"><i></i>HARU OFFICE · 2026.12.19 토 기준</span>
       <h1 class="hero__title">하루 <em>비서실</em></h1>
       <p class="hero__lead">
         사장님 하루를 대신 챙기는 작은 사무실이에요.
@@ -410,8 +438,8 @@
         제가 여기서 매일 정리해 두고 필요한 것만 골라 알려드릴게요.
       </p>
       <div class="stats">
-        <div class="stat stat--now"><b>2</b><span>지금 챙길 일</span></div>
-        <div class="stat stat--done"><b>8</b><span>최근 완료</span></div>
+        <div class="stat stat--now"><b>4</b><span>지금 챙길 일</span></div>
+        <div class="stat stat--done"><b>10</b><span>최근 완료</span></div>
         <div class="stat stat--auto"><b>3</b><span>자동 루틴</span></div>
       </div>
     </div>
@@ -506,7 +534,7 @@
           </g>
 
           <!-- zone B : 주거·청약 -->
-          <g class="zone" data-goto="today" data-spot=".col--now" role="button" tabindex="0" aria-label="주거·청약 존으로 이동">
+          <g class="zone" data-goto="housing" data-spot=".jobs" role="button" tabindex="0" aria-label="주거·청약 존으로 이동">
             <g class="rug">
               <rect x="264" y="176" width="152" height="120" rx="28" fill="#E5F9EF" stroke="#C9EEDD" stroke-width="2"/>
               <circle cx="340" cy="222" r="27" fill="#FFFFFF" opacity=".95"/>
@@ -578,12 +606,12 @@
           <circle cx="60" cy="58" r="3.4" fill="#152E3C"/>
           <path d="M43 68q7 7 14 0" stroke="#152E3C" stroke-width="3" fill="none" stroke-linecap="round"/>
         </svg>
-        <p><b>하루</b> · 투룸 전세는 정리해 두고, 오늘 챙길 일만 다시 골라 뒀어요 😌</p>
+        <p><b>하루</b> · 도무스서초는 내일 23시 마감! 월요일엔 노량진역 2곳이 열려요 🏠</p>
       </div>
 
       <div class="legend">
         <a class="chip" href="#career">💼 이직 준비 존</a>
-        <a class="chip" href="#today">🏠 주거·청약 존</a>
+        <a class="chip" href="#housing">🏠 주거·청약 존</a>
         <a class="chip" href="#studio">📝 블로그·SNS 존</a>
         <a class="chip" href="#life">🥕 당근·생활 존</a>
         <a class="chip" href="#routine">⏰ 자동 루틴 존</a>
@@ -602,79 +630,95 @@
         <span class="kicker">Status Board</span>
         <h2><span class="ico">📌</span> 오늘의 요약 &amp; 바로 챙길 일</h2>
       </div>
-      <span class="note">12/03(목) 17:10 정리</span>
+      <span class="note">2026.12.19(토) 기준</span>
     </div>
 
     <div class="board reveal">
       <div class="col col--done">
         <div class="col__head">
           <h3>✅ 최근 완료</h3>
-          <span class="count">8건</span>
+          <span class="count">10건</span>
         </div>
         <ul class="tasks">
           <li>
             <span class="tick" aria-hidden="true"></span>
             <span class="t">
-              <b>총신대입구(이수)역 브릭스 방배 청년안심주택</b>
-              <span class="sub">12/02(수) 미진행 확정 (제외) · 보증금 1억 4,900만~2억 800만 부담</span>
+              <b>오늘하루쉼 스터디카페 후기</b>
+              <span class="sub">12/18(금) 발행 · 포지로그 체험단</span>
             </span>
-            <span class="pill pill--out">제외</span>
+            <span class="pill pill--done">발행</span>
           </li>
           <li>
             <span class="tick" aria-hidden="true"></span>
             <span class="t">
-              <b>신대방삼거리역 골드타워 청약 (19형)</b>
-              <span class="sub">11/30(월) 접수 완료 · 12/02(수) 17:00 서류심사 발표 확인 — 미당첨</span>
+              <b>이너멜 필라테스&amp;자이로토닉 후기</b>
+              <span class="sub">12/18(금) 발행 · 포지로그 체험단</span>
             </span>
-            <span class="pill pill--out">미당첨</span>
+            <span class="pill pill--done">발행</span>
           </li>
           <li>
             <span class="tick" aria-hidden="true"></span>
             <span class="t">
-              <b>투룸 빌라 전세 (2억 4,500만 원)</b>
-              <span class="sub">12/01(화) 미진행 확정 (제외)</span>
+              <b>서울하노이 양재직영점 후기</b>
+              <span class="sub">12/18(금) 발행 확인 · THinK positive</span>
             </span>
-            <span class="pill pill--out">제외</span>
+            <span class="pill pill--done">발행</span>
           </li>
           <li>
             <span class="tick" aria-hidden="true"></span>
             <span class="t">
-              <b>KB국민은행 예금토큰 출시 알림 이벤트</b>
-              <span class="sub">11/30(월) 노션 체크 완료 · 마감</span>
+              <b>아실리아 목동 후기</b>
+              <span class="sub">사장님이 직접 작성 완료</span>
             </span>
             <span class="pill pill--done">완료</span>
           </li>
           <li>
             <span class="tick" aria-hidden="true"></span>
             <span class="t">
-              <b>서울대벤처타운역 센터스퀘어 청약 (28형)</b>
-              <span class="sub">11/30(월) 접수 완료 · 12/03(목) 17:00 발표 확인 완료 — 미당첨</span>
-            </span>
-            <span class="pill pill--out">미당첨</span>
-          </li>
-          <li>
-            <span class="tick" aria-hidden="true"></span>
-            <span class="t">
-              <b>동행안심벨 신청 링크 · 블로그 초안</b>
-              <span class="sub">신청 절차 정리 + 포스팅 초안(제목 3안·본문·해시태그)</span>
+              <b>블로그 관리 미니앱</b>
+              <span class="sub">두 블로그 초안 5건을 한곳에 · 상태 관리 · 12/18 제작</span>
             </span>
             <span class="pill pill--done">완료</span>
           </li>
           <li>
             <span class="tick" aria-hidden="true"></span>
             <span class="t">
-              <b>당근 판매글 3건 초안</b>
-              <span class="sub">부이 Y2K 카메라 · 전자책 · 드라이기</span>
+              <b>컴활 1급 필기 공부자료 미니앱</b>
+              <span class="sub">21단원 핵심 요약 + 퀴즈 30문항 · 12/09 완성</span>
             </span>
             <span class="pill pill--done">완료</span>
           </li>
           <li>
             <span class="tick" aria-hidden="true"></span>
             <span class="t">
-              <b>노션 비서실 · 이직 페이지 구축</b>
-              <span class="sub">✨ 하루 비서실 + 💼 이직 준비(탈임상) 페이지</span>
+              <b>60대 여성 선생님 퇴직 선물 4분</b>
+              <span class="sub">1인 3만 원 · 추천드린 정관장 활기력으로 구매 완료 (12/19 확인)</span>
+            </span>
+            <span class="pill pill--done">구매 완료</span>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true"></span>
+            <span class="t">
+              <b>미국 타겟 자기계발 인스타</b>
+              <span class="sub">35mm 필름 톤 4:5 캐러셀 6장 세트 완료</span>
             </span>
             <span class="pill pill--done">완료</span>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true"></span>
+            <span class="t">
+              <b>신용카드 교체 비교</b>
+              <span class="sub">네이버 현대카드 Edition3 중심으로 비교 정리 · 선택 대기</span>
+            </span>
+            <span class="pill pill--done">안내 완료</span>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true"></span>
+            <span class="t">
+              <b>K-패스 모두의카드</b>
+              <span class="sub">케이뱅크 K-패스 카드 그대로 · 모두의카드 동의 방법 안내</span>
+            </span>
+            <span class="pill pill--done">안내 완료</span>
           </li>
         </ul>
       </div>
@@ -682,29 +726,148 @@
       <div class="col col--now">
         <div class="col__head">
           <h3>🔥 지금 챙길 일</h3>
-          <span class="count">2건</span>
+          <span class="count">4건</span>
         </div>
         <ul class="tasks">
           <li>
             <span class="dot" aria-hidden="true"></span>
             <span class="t">
-              <b>당근 3건 판매글 완성</b>
-              <span class="sub">부이 카메라 추천가 2만 원 · 전자책·드라이기 모델명 대기</span>
+              <b><a href="https://domussc.com" target="_blank" rel="noopener noreferrer">교대역 도무스서초(582번) 청약</a></b>
+              <span class="sub">12/20(일) 23:00 마감 · 소득·자산 요건 없음 · 발표 12/21 17:00 · 접수 여부 미확인</span>
             </span>
-            <span class="pill pill--wait">입력 대기</span>
+            <span class="pill pill--hot">내일 마감</span>
           </li>
           <li>
             <span class="dot" aria-hidden="true"></span>
             <span class="t">
-              <b>동행안심벨 블로그 포스팅 발행</b>
-              <span class="sub">포지로그 / THinK positive 중 한 곳만 골라 주세요</span>
+              <b>12/21(월) 청년안심주택 8건 청약 오픈</b>
+              <span class="sub">동작구 노량진역 더써밋타워(595)·한강더퍼스트타워(592) 10:00~18:00 · 12/18 오픈 2건은 12/21 마감</span>
             </span>
-            <span class="pill pill--wait">선택 대기</span>
+            <span class="pill pill--soon">월요일</span>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="t">
+              <b>한국실용글쓰기 제123회 접수</b>
+              <span class="sub">2026-12-14 09:00 ~ 2027-01-04 18:00 · 시험 2027-01-16 · 접수 여부 미확인</span>
+            </span>
+            <span class="pill pill--soon">접수 중</span>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="t">
+              <b>서울시 동행안심벨 블로그 발행</b>
+              <span class="sub">포지로그 쿼카 말투로 다듬기 완료 · 사진 5장 넣고 발행하면 돼요</span>
+            </span>
+            <span class="pill pill--wait">발행 대기</span>
           </li>
         </ul>
       </div>
     </div>
 
+    <div class="newstrip reveal" style="margin-top:14px">
+      <span class="badge">이번 주</span>
+      <p><b>12/20(일) 23:00</b> 교대역 도무스서초 청약 마감 → <b>12/21(월) 10:00~18:00</b> 동작구 노량진역 2곳(더써밋타워·한강더퍼스트타워) 포함 8건 청약 오픈 · <b>12/21(월) 17:00</b> 도무스서초 발표</p>
+    </div>
+  </section>
+
+  <!-- ===== HOUSING ===== -->
+  <section id="housing">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">Housing</span>
+        <h2><span class="ico">🏠</span> 주거 · 청약 현황</h2>
+      </div>
+      <span class="note">진행 중 4 · 지난 공고 5</span>
+    </div>
+
+    <div class="jobs reveal">
+      <article class="job">
+        <div class="job__top">
+          <span class="job__ico">🏢</span>
+          <h3>교대역 도무스서초 <small>582번 · 서초동 · 공공지원민간임대 42세대</small></h3>
+        </div>
+        <p>일반 청년 19㎡대 보증금 1억 3,600만/월 65만 ~ 1억 9,300만/월 39만 · <b>소득·자산 요건 없음</b> · 보증보험 전 호실 가입 · 교대역 5번 출구</p>
+        <p class="need need--rose">청약 12/16 09:00 ~ 12/20(일) 23:00 마감 · 발표 12/21 17:00 · PC 접수</p>
+        <a class="job__link" href="https://domussc.com" target="_blank" rel="noopener noreferrer">domussc.com 접수 바로가기 →</a>
+      </article>
+
+      <article class="job">
+        <div class="job__top">
+          <span class="job__ico">🏢</span>
+          <h3>아차산역 백악관타워 <small>590번 · 광진구 · 2세대</small></h3>
+        </div>
+        <p>청년 보증금 1억 600만~/월 44.88만~ · 전부보증 · 12/18(금) 00:00 오픈</p>
+        <p class="need need--sky">청약 12/18 00:00 ~ 12/21(월) 23:00</p>
+      </article>
+
+      <article class="job">
+        <div class="job__top">
+          <span class="job__ico">🏢</span>
+          <h3>왕십리역 라봄성동 <small>589번 · 성동구 · 39타입 예비자</small></h3>
+        </div>
+        <p>보증금 1억 1,400만/월 92만 · 전부보증 · 12/18(금) 10:00 오픈</p>
+        <p class="need need--sky">청약 12/18 10:00 ~ 12/21(월) 10:00</p>
+      </article>
+
+      <article class="job">
+        <div class="job__top">
+          <span class="job__ico">🏢</span>
+          <h3>노량진역 더써밋타워 · 한강더퍼스트타워 <small>595번 · 592번 · 동작구 각 1세대</small></h3>
+        </div>
+        <p>더써밋타워 보증금 9,200만/월 39.9만 · 한강더퍼스트타워 보증금 8,500만/월 61만 · 전부보증</p>
+        <p class="need need--sky">청약 12/21(월) 10:00 ~ 18:00 · 1인 가구 소득 기준은 최초 공고 확인 필요</p>
+      </article>
+    </div>
+
+    <div class="newstrip reveal" style="margin-top:14px">
+      <span class="badge">12/17 신규</span>
+      <p><b>청년안심주택 민간임대 추가모집 10건(588~597번)</b> — 12/18 오픈 2건(590 백악관타워 · 589 라봄성동)은 12/21 마감, <b>12/21(월) 오픈 8건</b>은 588 더스튜디오163 · 591 비바힐스강변(보증보험 미가입) · 592 노량진역 한강더퍼스트타워 · 593 미아 헤리츠타워 · 594 연신내역 루체스테이션 · 595 노량진역 더써밋타워 · 596 성북펠릭스 · 597 상봉동양엔파트예요. 597·594만 공고문에 1인 소득 120% 상한이 있고, 나머지 8건은 최초 공고를 준용해요. 새 공고는 일단 모두 안내하고, 제외는 사장님이 골라요.</p>
+    </div>
+
+    <div class="subhead reveal">
+      <h3><span class="ico">🗂️</span> 지난 공고 · 완료</h3>
+      <span class="note">마감 5건</span>
+    </div>
+
+    <div class="reveal">
+      <div class="row row--muted">
+        <span class="dday dday--wait"><small>제외</small>12/01</span>
+        <span class="row__body">
+          <b>투룸 빌라 전세 (2억 4,500만 원)</b>
+          <span>12/01(화) 미진행 확정 · 보증보험·대출 검토 종료</span>
+        </span>
+      </div>
+      <div class="row row--muted">
+        <span class="dday dday--wait"><small>미당첨</small>12/02</span>
+        <span class="row__body">
+          <b>신대방삼거리역 골드타워 청약 (19형)</b>
+          <span>11/30(월) 접수 완료 · 12/02(수) 17:00 서류심사 발표 — 미당첨 · 실사용 약 7평</span>
+        </span>
+      </div>
+      <div class="row row--muted">
+        <span class="dday dday--wait"><small>제외</small>12/02</span>
+        <span class="row__body">
+          <b>총신대입구(이수)역 브릭스 방배</b>
+          <span>12/02(수) 미진행 확정 · 보증금 1억 4,900만~2억 800만 부담</span>
+        </span>
+      </div>
+      <div class="row row--muted">
+        <span class="dday dday--wait"><small>미당첨</small>12/03</span>
+        <span class="row__body">
+          <b>서울대벤처타운역 센터스퀘어 청약 (28형)</b>
+          <span>11/30(월) 접수 완료 · 12/03(목) 17:00 발표 — 예비 230명 명단에 없어 미당첨</span>
+        </span>
+      </div>
+      <div class="row row--muted">
+        <span class="dday dday--wait"><small>종료</small>12/07</span>
+        <span class="row__body">
+          <b>신대방삼거리역 골드타워 27형 (2312호 · 572번)</b>
+          <span>12/07(월) 23:00 청약 마감 · 접수·결과 미확인 · 보증금 7,000만/월 53만</span>
+        </span>
+      </div>
+      <p class="source">접수 여부·결과를 알려 주시면 바로 반영할게요. 새 공고는 보증금·월세가 높아 보여도 일단 모두 안내하고, 제외는 사장님이 고르는 기준이에요.</p>
+    </div>
   </section>
 
   <!-- ===== CAREER ===== -->
@@ -714,7 +877,34 @@
         <span class="kicker">Career · 탈임상</span>
         <h2><span class="ico">💼</span> 이직 준비 현황판</h2>
       </div>
-      <span class="note">관심 직무 4 · 열린 공고 9</span>
+      <span class="note">두 트랙 · 건보 &amp; 미국 RN</span>
+    </div>
+
+    <div class="jobs reveal">
+      <article class="job">
+        <div class="job__top">
+          <span class="job__ico">🏥</span>
+          <h3>국민건강보험공단 <small>건강직 · 요양직 6급가</small></h3>
+        </div>
+        <p>간호사 면허로 지원 — 서류 → 필기(NCS 60 + 법률 20) → 인성검사 → 면접. 2026 하반기 전형은 끝났고 <b>2027 상반기 2월 중순~3월 초 접수</b>가 예상돼요(공식 확정 아님).</p>
+        <p>우대: 한국사 3급↑ · 컴활 1급 · 실용글쓰기 준2급↑ · ADsP · SQLD / 어학: 토익 800 · 토익스피킹 IM3 · 오픽 IM3 중 하나</p>
+        <p class="need">종합병원 3년 경력 → 종합병원급 80% 환산 약 2.4년 → <b>6급가 3호봉 시작 유력</b> (최종 확인은 인력지원실)</p>
+      </article>
+
+      <article class="job">
+        <div class="job__top">
+          <span class="job__ico">🇺🇸</span>
+          <h3>미국 간호사 (RN) <small>NCLEX-RN 보유 ✅</small></h3>
+        </div>
+        <p>남은 건 영어 점수(비자스크린)와 스폰서·I-140. 비자스크린 기준은 IELTS A Overall 6.5·Speaking 7.0 / PTE 55·Speaking 76 / TOEFL iBT 4.5·Speaking 4.5예요.</p>
+        <p>희망 주: 뉴욕·뉴저지·일리노이·매사추세츠·캘리포니아 → 시카고·보스턴은 추위 때문에 제외, 뉴욕 겨울도 꺼려요. 대신 애틀랜타(GA)·텍사스(TX)에 관심.</p>
+        <p class="need">영주권 EB-3 문호 약 2년 5개월(2026-10 기준) · 방향은 아직 미정 — 건보와 영어 말하기는 공통 준비</p>
+      </article>
+    </div>
+
+    <div class="subhead reveal">
+      <h3><span class="ico">🧭</span> 참고 · 다른 탈임상 후보 4</h3>
+      <span class="note">기존 직무 비교표 요약</span>
     </div>
 
     <div class="jobs reveal">
@@ -723,8 +913,8 @@
           <span class="job__ico">🧪</span>
           <h3>CRC <small>임상연구코디네이터</small></h3>
         </div>
-        <p>병원 임상시험센터에서 시험 진행과 대상자 관리를 맡아요. 신규 인력 수요가 꾸준한 쪽.</p>
-        <p class="need">임상시험 종사자교육 40시간 · 간호사 면허 · 신입 지원 가능 공고 많음</p>
+        <p>병원 임상시험센터에서 시험 진행과 대상자 관리를 맡아요. 신규 수요가 꾸준하고 항암 경력이 우대돼요.</p>
+        <p class="need">임상시험 종사자교육 40시간 · 간호사 면허 · 계약직 비중 높음</p>
       </article>
 
       <article class="job">
@@ -732,7 +922,7 @@
           <span class="job__ico">🔍</span>
           <h3>CRA <small>임상연구모니터링</small></h3>
         </div>
-        <p>제약사·CRO 대신 병원을 방문해 시험 상태와 문서를 점검해요. 근무 강도는 높지만 처우 상승폭이 커요.</p>
+        <p>제약사·CRO 대신 병원을 방문해 시험 상태와 문서를 점검해요. 처우 상승폭이 크지만 출장이 잦아요.</p>
         <p class="need">모니터요원 교육 20시간+ · "신입" 공고도 CRC 1년↑ 요구 → CRC 먼저가 유리</p>
       </article>
 
@@ -755,40 +945,148 @@
       </article>
     </div>
 
-    <div class="sec-head reveal" style="margin-top:26px; margin-bottom:2px">
-      <div><h2 style="font-size:15px"><span class="ico">⏳</span> 마감 임박 공고</h2></div>
-      <span class="note">지원 전 원문 재확인</span>
+    <div class="subhead reveal">
+      <h3><span class="ico">⏳</span> 지금 열려 있는 공고</h3>
+      <span class="note">11/30 확인 · 지원 전 원문 재확인</span>
     </div>
 
     <div class="reveal">
-      <a class="row" href="https://nurse-link.co.kr/jobs/36160" target="_blank" rel="noopener noreferrer">
-        <span class="dday dday--3"><small>마감</small>12/03</span>
+      <a class="row" href="https://nurse-link.co.kr/jobs/35523" target="_blank" rel="noopener noreferrer">
+        <span class="dday dday--3"><small>마감</small>12/24</span>
         <span class="row__body">
-          <b>베스티안서울병원 · CRC</b>
-          <span>서울 성동 · 계약직 1년 · 신입 가능 · 임상시험 종사자교육 이수</span>
+          <b>중흥토건 · 보건관리자 (서울 노원 월계동)</b>
+          <span>계약직 30개월 · 연봉 3,960만 원 · 경력 무관 · 주5일 07:30~16:30</span>
         </span>
       </a>
 
-      <a class="row" href="https://www.nursevillage.com/job/job-posting/84933" target="_blank" rel="noopener noreferrer">
-        <span class="dday dday--3"><small>마감</small>12/03</span>
+      <a class="row" href="https://nurse-link.co.kr/jobs/36171" target="_blank" rel="noopener noreferrer">
+        <span class="dday dday--7"><small>마감</small>12/27</span>
         <span class="row__body">
-          <b>바이오링크 · CRA (의료기기)</b>
-          <span>판교 · 정규직 · 경력무관 · 포트폴리오 필수</span>
+          <b>서울대학교병원 신경과 · CRA</b>
+          <span>정규직(수습 3개월) · CRC 1년 이상 필수 · 모니터요원 교육 20시간↑</span>
         </span>
       </a>
 
-      <a class="row" href="https://zighang.com/recruitment/333607e8-6414-4e64-bde7-1e7ebd81345a" target="_blank" rel="noopener noreferrer">
-        <span class="dday dday--7"><small>마감</small>12/06</span>
+      <a class="row" href="https://www.urjob.kr/jobs/43c64528-f6dc-4708-9511-6fb3f42b03d2" target="_blank" rel="noopener noreferrer">
+        <span class="dday dday--wait"><small>마감</small>12/31</span>
         <span class="row__body">
-          <b>킴스제약 · 영업(MR)</b>
-          <span>서울 · 정규직 · 신입/경력 · 23:59까지</span>
+          <b>동국제약 · OTC MR 상시 채용</b>
+          <span>서울 강남 본사 · 정규직 · 신입 가능 · 수습 12주(신입 기본급 80%)</span>
         </span>
       </a>
+
+      <a class="row" href="https://www.nursevillage.com/job/job-posting/102300" target="_blank" rel="noopener noreferrer">
+        <span class="dday dday--wait"><small>마감</small>01/26</span>
+        <span class="row__body">
+          <b>현대백화점 목동점 · 간호사(보건관리자)</b>
+          <span>계약직 12개월 · 연봉 3,100만 원 · 경력 무관 · 주5일 10:00~19:00</span>
+        </span>
+      </a>
+
+      <a class="row" href="https://nurse-link.co.kr/jobs/35170" target="_blank" rel="noopener noreferrer">
+        <span class="dday dday--wait"><small>상시</small>채용시</span>
+        <span class="row__body">
+          <b>서울대학교병원 임상약리학과 · CRC</b>
+          <span>계약직 · 신규 세전 260만 원 · 주5일 09:00~18:00 · 경력 무관</span>
+        </span>
+      </a>
+      <p class="source">지난 마감: 베스티안서울병원 CRC · 바이오링크 CRA (12/03), 킴스제약 MR (12/06), 국립중앙의료원 CRC (12/09). 공고는 조기 마감될 수 있어요.</p>
     </div>
 
     <div class="links reveal">
       <a class="linkbtn" href="https://app.notion.com/p/4285f63c4584818db43cf3899b000a54" target="_blank" rel="noopener noreferrer">💼 이직 준비 페이지 열기</a>
       <a class="linkbtn linkbtn--ghost" href="https://app.notion.com/p/4285f63c4584813daf0ccfb549032644" target="_blank" rel="noopener noreferrer">✨ 하루 비서실 열기</a>
+    </div>
+  </section>
+
+  <!-- ===== CERT ===== -->
+  <section id="cert">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">Certificates</span>
+        <h2><span class="ico">🎯</span> 자격증 일정표</h2>
+      </div>
+      <span class="note">2027 상반기 6종 · 공식 일정 기준</span>
+    </div>
+
+    <div class="newstrip reveal">
+      <span class="badge">공부</span>
+      <p>간호사 근무와 함께 <b>주 8~12시간</b> 공부가 목표예요. 아래는 공식 확인 일정이고, '목표·제안'으로 적힌 항목은 아직 확정이 아니에요.</p>
+    </div>
+
+    <div class="sched reveal" style="margin-top:12px">
+      <div class="sch">
+        <div class="sch__date"><b>01.16</b><small>2027 SAT</small></div>
+        <div class="sch__body">
+          <b>한국실용글쓰기 제123회</b>
+          <span>시험 10:00~12:00 · 접수 12/14 09:00 ~ 01/04 18:00 · 발표 02/16 09:00</span>
+          <p class="sch__note">접수 여부 미확인 · 수험표 출력 1/12~1/16 · 09:30까지 고사실 도착 · <b>서술형 9번은 4문단 변경안 철회 → 기존 1,200자 원고지 유지</b> (12/16 협회 정정)</p>
+        </div>
+        <span class="pill pill--soon">접수 중</span>
+      </div>
+
+      <div class="sch">
+        <div class="sch__date"><b>01.09</b><small>2027 SAT</small></div>
+        <div class="sch__body">
+          <b>토익스피킹 — 1/9 · 1/10 회차</b>
+          <span>1/9 접수 마감 01/06 10:00 → 발표 01/14 12:00 · 1/10 접수 마감 01/07 10:00 → 발표 01/15 12:00</span>
+          <p class="sch__note">목표 IM3 이상 · 두 회차 모두 1/16 실용글쓰기 전에 성적이 나와요 · 12/20 회차는 12/17 10:00 접수 마감(접수 여부 미확인)</p>
+        </div>
+        <span class="pill pill--wait">접수 예정</span>
+      </div>
+
+      <div class="sch">
+        <div class="sch__date"><b>02.13</b><small>2027 SAT</small></div>
+        <div class="sch__body">
+          <b>한국사능력검정 제82회 심화</b>
+          <span>접수 01/12 10:00 ~ 01/19 17:00 · 심화 80점 이상이면 1급</span>
+          <p class="sch__note">취소 좌석 접수 1/26 10:00~1/29 17:00(잔여석 한함)</p>
+        </div>
+        <span class="pill pill--wait">접수 예정</span>
+      </div>
+
+      <div class="sch">
+        <div class="sch__date"><b>03.13</b><small>2027 SAT</small></div>
+        <div class="sch__body">
+          <b>SQLD 제64회</b>
+          <span>접수 02/01 10:00 ~ 02/05 18:00 · 최종 발표 04/09</span>
+        </div>
+        <span class="pill pill--wait">접수 예정</span>
+      </div>
+
+      <div class="sch">
+        <div class="sch__date"><b>05.15</b><small>2027 SAT</small></div>
+        <div class="sch__body">
+          <b>ADsP 제53회</b>
+          <span>접수 04/12 10:00 ~ 04/16 18:00 · 최종 발표 06/11</span>
+        </div>
+        <span class="pill pill--wait">접수 예정</span>
+      </div>
+
+      <div class="sch">
+        <div class="sch__date"><b>접수</b><small>완료</small></div>
+        <div class="sch__body">
+          <b>컴퓨터활용능력 1급 필기</b>
+          <span>12/02 접수 완료 · 실제 시험일은 아직 공유 전</span>
+          <p class="sch__note">공부자료 미니앱(21단원 핵심 요약 + 퀴즈 30문항) 완성 · 2027.1.1부터 새 출제기준 · 필기 합격 유효기간은 합격발표일 기준 만 2년</p>
+        </div>
+        <span class="pill pill--done">접수 완료</span>
+      </div>
+
+      <div class="sch">
+        <div class="sch__date"><b>05월</b><small>목표</small></div>
+        <div class="sch__body">
+          <b>컴퓨터활용능력 1급 실기</b>
+          <span>5월 말 첫 시험 목표 · 6월 초~중순 재응시 여유</span>
+          <p class="sch__note">엑셀·Access 모두 Office 2021 기준 · 필기 합격 후 별도 접수 · 발표까지 2~3주 필요</p>
+        </div>
+        <span class="pill pill--wait">목표 · 제안</span>
+      </div>
+    </div>
+
+    <div class="newstrip reveal" style="margin-top:14px">
+      <span class="badge">건보 참고</span>
+      <p>어학 우대는 <b>토익 800 · 토익스피킹 IM3 · 오픽 IM3</b> 중 하나, 자격 우대는 <b>한국사 3급↑ · 컴활 1급 · 실용글쓰기 준2급↑ · ADsP · SQLD</b> 등이에요. 종합병원 3년 경력 기준 <b>6급가 3호봉 시작 유력</b> (최종 확인은 인력지원실) · 2027년 채용 일정·기준은 공식 공고로 다시 확인해요.</p>
     </div>
   </section>
 
@@ -799,7 +1097,12 @@
         <span class="kicker">Studio</span>
         <h2><span class="ico">📝</span> 블로그 · 인스타 작업실</h2>
       </div>
-      <span class="note">채널 3개</span>
+      <span class="note">발행 4 · 대기 1 · 인스타 1</span>
+    </div>
+
+    <div class="newstrip reveal" style="margin-bottom:14px">
+      <span class="badge">미니앱</span>
+      <p><b>블로그 관리 미니앱</b> — 두 블로그(포지로그 · THinK positive)의 초안 5건을 한곳에. 상태(초안 완료 · 확인 필요 · 아이디어 · 발행 완료)를 바꾸고 <b>+ 새 글</b>로 글감을 추가해요.</p>
     </div>
 
     <div class="grid-3 reveal">
@@ -809,8 +1112,8 @@
           <h3>포지로그 <small>여행 · 일상</small></h3>
         </div>
         <div class="chan__body">
-          <div class="kv"><dt>상태</dt><dd><b>스킨·이름·소개글 완성</b></dd></div>
-          <div class="kv"><dt>다음</dt><dd>동행안심벨 후기를 여행·일상 톤으로 발행</dd></div>
+          <div class="kv"><dt>상태</dt><dd><b>오늘하루쉼 · 이너멜 발행 완료</b> (12/18)</dd></div>
+          <div class="kv"><dt>다음</dt><dd>동행안심벨 글 — 쿼카 말투 다듬기 완료, 사진 5장 넣고 발행</dd></div>
         </div>
       </article>
 
@@ -820,21 +1123,26 @@
           <h3>THinK positive <small>정보 · 리뷰</small></h3>
         </div>
         <div class="chan__body">
-          <div class="kv"><dt>상태</dt><dd><b>글 템플릿 정리 완료</b></dd></div>
-          <div class="kv"><dt>다음</dt><dd>생활 정보·리뷰 글 (동행안심벨 후보)</dd></div>
+          <div class="kv"><dt>상태</dt><dd><b>서울하노이 양재직영점 발행 완료</b> (12/18 확인)</dd></div>
+          <div class="kv"><dt>다음</dt><dd>새 체험단·생활 정보 글 · 아실리아 목동 후기는 직접 작성 완료</dd></div>
         </div>
       </article>
 
       <article class="chan chan--insta">
         <div class="chan__top">
           <span class="emo">🌻</span>
-          <h3>자기계발 인스타 <small>Butter Yellow 콘셉트</small></h3>
+          <h3>미국 타겟 자기계발 인스타 <small>35mm 필름 톤 콘셉트</small></h3>
         </div>
         <div class="chan__body">
-          <div class="kv"><dt>상태</dt><dd><b>브랜딩 · 카드뉴스 세트 완성</b></dd></div>
-          <div class="kv"><dt>다음</dt><dd>첫 카드뉴스 발행</dd></div>
+          <div class="kv"><dt>상태</dt><dd><b>4:5 캐러셀 6장 세트 완성</b> (버터 옐로우 → 35mm 필름 톤)</dd></div>
+          <div class="kv"><dt>다음</dt><dd>업로드</dd></div>
         </div>
       </article>
+    </div>
+
+    <div class="newstrip reveal" style="margin-top:14px">
+      <span class="badge">발행 완료</span>
+      <p><b>오늘하루쉼 스터디카페</b> · <b>이너멜 필라테스&amp;자이로토닉</b> · <b>서울하노이 양재직영점</b> (12/18 발행 확인) · <b>아실리아 목동 후기</b> (직접 작성)</p>
     </div>
   </section>
 
@@ -845,36 +1153,50 @@
         <span class="kicker">Life</span>
         <h2><span class="ico">🛍️</span> 쇼핑 · 여행 · 혜택</h2>
       </div>
-      <span class="note">진행 4 · 당근 3</span>
+      <span class="note">완료 1 · 진행 5</span>
     </div>
 
     <div class="tiles reveal">
       <article class="tile tile--a">
-        <span class="tile__ico">🧥</span>
+        <span class="tile__ico">🎁</span>
         <div>
-          <h3>숏 퍼자켓 추천</h3>
-          <p>10만 원대 4종 정리 완료 · 페미닌·러블리 필터로 다시 추려 드릴 수 있어요</p>
+          <h3>60대 여성 선생님 퇴직 선물</h3>
+          <p>4분 · 1인 3만 원 · 추천드린 정관장 활기력(10병)으로 구매 완료 (12/19 확인)</p>
         </div>
       </article>
       <article class="tile tile--b">
-        <span class="tile__ico">🍜</span>
+        <span class="tile__ico">💳</span>
         <div>
-          <h3>후쿠오카 가족여행</h3>
-          <p>4인 · 운전 없이 다닐 수 있는 일정과 숙소 후보 정리 중</p>
+          <h3>신용카드 교체</h3>
+          <p>네이버 현대카드 Edition3 비교 · 멤버십 회원 전용, 연회비 15,000원, 전월 40만 이상, 2027-07-31까지 더블적립(2026-12-31까지 전월실적 없이 적립) · 선택 대기</p>
         </div>
       </article>
       <article class="tile tile--c">
-        <span class="tile__ico">⚡</span>
+        <span class="tile__ico">🚌</span>
         <div>
-          <h3>한전 에너지캐시백</h3>
-          <p>신청·절감 이력 관리 중 · 다음 정산 시점에 알려 드릴게요</p>
+          <h3>K-패스 · 모두의카드</h3>
+          <p>케이뱅크 K-패스 카드 그대로 K-패스 앱에서 '모두의카드 서비스 동의' 체크 · 월 78,500원 이하 30% / 초과분 100% 환급 · 삼성페이 티머니 등록은 H0024 오류 → 실물 카드로</p>
         </div>
       </article>
       <article class="tile tile--d">
-        <span class="tile__ico">💳</span>
+        <span class="tile__ico">⚡</span>
         <div>
-          <h3>삼성카드 포인트</h3>
-          <p>사용처·현금화 방법 확인 완료 · 남은 포인트 조회 가능</p>
+          <h3>한전 에너지캐시백</h3>
+          <p>보안카드 비밀번호 입력 단계에서 보류 · 11/10 이후 진행 없음</p>
+        </div>
+      </article>
+      <article class="tile tile--a">
+        <span class="tile__ico">🍜</span>
+        <div>
+          <h3>후쿠오카 가족여행</h3>
+          <p>4인 · 운전 없이 다닐 수 있는 일정과 숙소 후보 정리 완료 → 시기만 정하면 돼요</p>
+        </div>
+      </article>
+      <article class="tile tile--b">
+        <span class="tile__ico">🧥</span>
+        <div>
+          <h3>숏 퍼자켓</h3>
+          <p>10만 원대 4종 정리 완료 (미쏘 103,200 · 일리고 핑크 115,200 · 베티붑 122,550원 등) · 선택 대기</p>
         </div>
       </article>
     </div>
@@ -882,7 +1204,7 @@
     <div class="newstrip reveal" style="margin-top:14px">
       <span class="badge">당근</span>
       <p>
-        <b>부이 Y2K 카메라</b> 추천가 2만 원(시세 1.8~2.5만 원) · <b>전자책</b>·<b>드라이기</b>는 모델명만 주시면 가격까지 채워 완성할게요.
+        <b>부이 Y2K 카메라</b> 추천가 2만 원(시세 1.8~2.5만 원) · <b>전자책</b>·<b>드라이기</b>는 모델명만 주시면 가격까지 채워 완성할게요. 12/09에 검색 키워드·첫 줄 훅·10% 인하·끌올 전략으로 수정본을 전해 드렸어요.
       </p>
     </div>
   </section>
@@ -936,7 +1258,7 @@
         </svg>
         Posieheee · 하루 비서실
       </div>
-      <p>마지막 정리 2026.12.03 (목) 17:10 KST · 개인 식별 정보 없이 만든 페이지예요</p>
+      <p>마지막 정리 2026.12.19 (토) 00:50 KST · 개인 식별 정보 없이 만든 페이지예요</p>
     </div>
   </footer>
 </main>
